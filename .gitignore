@@ -14,3 +14,6 @@ example/hello.elf
 example/hello.s
 example/ppt_pngs/
 example/snake_game/snake
+example/monitor/mon
+
+.history/

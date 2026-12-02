@@ -96,15 +96,15 @@ int inputk(const char* fmt,...){
             }
             switch (fmt[i+1])
             {
-                case 'c':
+                case 'c': ; // 兼容 GCC 10
                     char* ch=va_arg(args,char*);
                     *ch=fmts[0];
                     break;
-                case 's':
+                case 's': ; // 兼容 GCC 10
                     char* str=va_arg(args,char*);
                     str_cpy_s(fmts,str,0,--p);
                     break;
-                case 'd':
+                case 'd': ; // 兼容 GCC 10
                     int* va=va_arg(args,int*);
                     char tmp[12];
                     str_cpy_s(fmts,tmp,0,--p);

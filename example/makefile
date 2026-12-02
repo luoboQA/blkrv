@@ -14,7 +14,7 @@ LIBPATH := lib
 include rules.mk
 
 # 子目录构建顺序: lib 必须先于所有依赖它的应用
-SUBDIRS := lib baseutils shell test_cli editor snake_game ppt_player
+SUBDIRS := lib baseutils shell test_cli editor snake_game ppt_player monitor
 
 all: subdirs hello server
 

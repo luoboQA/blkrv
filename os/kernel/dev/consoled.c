@@ -25,11 +25,11 @@ int printk(const char* fmt,...){//放在这里为了访问out_cache
             int string_length=0;
             switch (fmt[i+1])
             {
-                case 'c':
+                case 'c': ; // 兼容 GCC 10: case 标签后先放一条空语句 (C23 才允许标签后直接声明)
                     char ch=(char)va_arg(args,int);//所有参数均是4字节对齐；
                     out_cache_k[out_cache_n++]=ch;
                     break;
-                case 's':
+                case 's': ; // 兼容 GCC 10
                     char* str=va_arg(args,char*);
                     string_length=str_len(str);
                     for(int s=0;s<string_length;s++){

@@ -2,7 +2,8 @@
 
 ifeq ($(VERILATOR_ROOT),)
 VERILATOR = verilator
-SYSPATH ?=/usr/local/share/verilator/include
+# 使用当前 PATH 中 verilator 自带的头文件目录
+SYSPATH ?=$(shell verilator --getenv VERILATOR_ROOT 2>/dev/null)/include
 else
 VERILATOR = $(VERILATOR_ROOT)/bin/verilator
 SYSPATH ?=$(VERILATOR_ROOT)/share/verilator/include

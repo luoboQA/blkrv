@@ -201,6 +201,9 @@ int main(){
     get_file_from_server("./editor/editor","/bin/editor","127.0.0.1",8080);
     uint32_t snake_inode_id=createk("/bin/snake",FILE_TYPE,&tmp);
     get_file_from_server("./snake_game/snake","/bin/snake","127.0.0.1",8080);
+    // 监视器演示程序: 运行 `mon` 生成 blkrvis 所需的 data.txt
+    uint32_t mon_inode_id=createk("/bin/mon",FILE_TYPE,&tmp);
+    get_file_from_server("./monitor/mon","/bin/mon","127.0.0.1",8080);
 
     // 加载 shell 为 pid=1
     char para1[]="./shell";

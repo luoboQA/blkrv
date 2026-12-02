@@ -50,11 +50,11 @@ int print(const char* fmt,...){//only support 'c' now;
             int string_length=0;
             switch (fmt[i+1])
             {
-                case 'c':
+                case 'c': ; // 兼容 GCC 10
                     char ch=(char)va_arg(args,int);
                     out_cache[out_cache_n++]=ch;
                     break;
-                case 's':
+                case 's': ; // 兼容 GCC 10
                     char* str=va_arg(args,char*);
                     string_length=str_len(str);
                     for(int s=0;s<string_length;s++){
@@ -75,7 +75,7 @@ int print(const char* fmt,...){//only support 'c' now;
                         out_cache[out_cache_n++]=s_t[s];
                     }
                     break;
-                case 'f':
+                case 'f': ; // 兼容 GCC 10
                     int int_f=va_arg(args,int);
                     float *fp = (float*)&int_f;
                     float f = *fp;
@@ -127,15 +127,15 @@ int input(const char* fmt,...){
             }
             switch (fmt[i+1])
             {
-                case 'c':
+                case 'c': ; // 兼容 GCC 10
                     char* ch=va_arg(args,char*);
                     *ch=fmts[0];
                     break;
-                case 's':
+                case 's': ; // 兼容 GCC 10
                     char* str=va_arg(args,char*);
                     str_cpy_s(fmts,str,0,--p);
                     break;
-                case 'd':
+                case 'd': ; // 兼容 GCC 10
                     int* va=va_arg(args,int*);
                     char tmp[12];
                     str_cpy_s(fmts,tmp,0,--p);
